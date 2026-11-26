@@ -267,6 +267,10 @@ class RDFLibLoader(Loader):
                 raise ValueError(
                     f"Cannot map Literal {o} to a slot {slot.name} whose range {slot.range} is not a type;"
                 )
+            if slot.range in schemaview.all_types():
+                range_type = schemaview.induced_type(slot.range)
+                if range_type is not None and range_type.base == "str":
+                    return str(o)
             return o.value
         elif isinstance(o, BNode):
             if self._range_term_kind(slot, schemaview) in (TermKind.BLANK_NODE, TermKind.BLANK_NODE_OR_IRI):
